@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--  Android 11 (API 30) and before — you needed BLUETOOTH and BLUETOOTH_ADMIN permissions.
+    Broadly speaking, BLUETOOTH was for connecting to devices and BLUETOOTH_ADMIN was to scan for them,
+    though in practice the differentiation wasn’t quite as neat as that.
+
+    But scanning for Bluetooth beacons can end up revealing location information.
+    So Google (rightly, but somewhat confusingly) said: in order to scan for BLE devices the user
+    also needs to give you location permission. Specifically ACCESS_COURSE_LOCATION.
+    You might have seen this in apps that connect to headphones etc.
+    Since Android 10, the requirement has been strengthened to requiring ACCESS_FINE_LOCATION.-->
+    <uses-permission
+        android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_ADMIN"
+        android:maxSdkVersion="30" />
+    <uses-permission
+        android:name="android.permission.ACCESS_COARSE_LOCATION"
+        android:maxSdkVersion="30" />
+    <uses-permission
+        android:name="android.permission.ACCESS_FINE_LOCATION"
+        android:maxSdkVersion="30" />
+
+    <!--  Android 12 and above dramatically simplifies this.
+    To connect, use BLUETOOTH_CONNECT and to scan use BLUETOOTH_SCAN.
+    And — hurrah! — we no longer need to ask for location permissions
+    if we don’t need location information. We can specify android:usesPermissionFlags="neverForLocation",
+    and the OS will just chop out any location information from the scans.  -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation"
+        tools:targetApi="s" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.BleAndroid">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>
