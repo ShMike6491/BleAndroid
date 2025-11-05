@@ -29,6 +29,7 @@
     And — hurrah! — we no longer need to ask for location permissions
     if we don’t need location information. We can specify android:usesPermissionFlags="neverForLocation",
     and the OS will just chop out any location information from the scans.  -->
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <uses-permission
         android:name="android.permission.BLUETOOTH_SCAN"
@@ -46,6 +47,15 @@
         android:theme="@style/Theme.BleAndroid">
         <activity
             android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".HidActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
